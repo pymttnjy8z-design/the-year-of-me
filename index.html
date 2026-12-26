@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#711b29"><title>THE YEAR OF ME — January</title><style>
+:root{--wine:#711b29;--cream:#f4eadf;--paper:#fffaf5;--pink:#efc6d2;--muted:#786966}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#211b1b;font-family:Georgia,serif}main{max-width:760px;margin:auto;padding:18px 15px 40px}.hero{background:linear-gradient(145deg,#711b29,#3d1019);color:#fff8f0;border-radius:24px;padding:26px 22px}.kicker,.tag,.eyebrow,.category,.small,button,label,footer{font-family:Arial,sans-serif}.kicker{font-size:11px;letter-spacing:3px;color:var(--pink);font-weight:bold}h1{font-size:clamp(30px,8vw,48px);line-height:1.02;margin:17px 0 7px;font-weight:500}.month{font-size:24px;color:var(--pink);letter-spacing:4px;margin:0 0 14px}.tag{font-size:12px;letter-spacing:1.8px;font-weight:bold}.sub{font:14px/1.6 Arial;color:#f2dfd8;margin:15px 0 0}.panel{background:var(--paper);border:1px solid #e5d3c8;border-radius:20px;padding:17px;margin-top:16px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--wine);font-weight:bold}.count{font:700 26px Arial;color:var(--wine)}.track{height:9px;background:#eadbd2;border-radius:20px;overflow:hidden;margin:10px 0 7px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--wine),#b76b78);transition:width .2s}.small{font:12px/1.5 Arial;color:var(--muted)}h2{font-size:21px;color:var(--wine);font-weight:500;margin:0 0 6px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}.door{border:1px solid #dfc6bd;background:#fff7f0;color:var(--wine);border-radius:14px;min-height:76px;padding:9px 4px;cursor:pointer}.door strong{display:block;font:24px Georgia;margin-bottom:5px}.door span{font:700 9px Arial;letter-spacing:1px}.door.done{background:#ead1d1}.door.selected{background:var(--wine);color:#fff8f0}.detail{margin-top:15px;background:#fff7f0;border:1px solid #d7b7ae;border-radius:18px;padding:17px}.category{font:bold 10px Arial;letter-spacing:1.4px;color:#8c3c49}.detail h3{font-size:26px;color:var(--wine);font-weight:500;margin:9px 0}.detail p{font:14px/1.6 Arial;color:#51413d}label{font:13px Arial;display:flex;gap:9px;align-items:center;margin-top:16px}input[type=checkbox]{accent-color:var(--wine);width:18px;height:18px}textarea{width:100%;min-height:88px;margin-top:12px;border:1px solid #dfc9bf;border-radius:12px;padding:11px;background:#fffdfa;font:14px Arial;resize:vertical}button.action{border:0;background:var(--wine);color:white;border-radius:999px;padding:11px 16px;font:bold 12px Arial;cursor:pointer;margin-top:10px}.quote{text-align:center;color:var(--wine);font-size:22px;font-style:italic;margin:20px 5px 5px}footer{text-align:center;font:11px Arial;color:var(--muted);margin-top:17px}@media(min-width:560px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.door{min-height:84px}}
+</style></head><body><main>
+<header class="hero"><div class="kicker">THE YEAR OF ME · 2027</div><h1>THE PERSONAL<br>EDITION</h1><p class="month">JANUARY</p><div class="tag">31 DAYS OF CHOOSING ME.</div><p class="sub">Body. Beauty. Money. Experiences. Growth.<br>A month dedicated to making yourself a priority.</p></header>
+<section class="panel"><div class="row"><div class="eyebrow">YOUR JANUARY PROGRESS</div><div class="count" id="count">0 / 31</div></div><div class="track"><div class="fill" id="fill"></div></div><div class="small" id="percent">0% completed · Every day is another chance to choose yourself.</div></section>
+<section class="panel"><h2>Your 31-day advent calendar</h2><div class="small">Tap a numbered door to reveal its activity.</div><div class="grid" id="grid"></div><div class="detail" id="detail" hidden><div class="row"><div class="category" id="category"></div><div class="category" id="daynum"></div></div><h3 id="title"></h3><p id="task"></p><label><input type="checkbox" id="done"> I completed this activity!</label><textarea id="note" placeholder="Save a little memory or note from today..."></textarea><button class="action" id="save">Save my update</button><div class="small" id="saved" aria-live="polite"></div></div></section>
+<div class="quote">“I choose me.”</div><p class="small" style="text-align:center">I deserve the time, attention, discipline, love, and investment I continuously give to others.</p><footer>Your progress and notes are saved in this browser on this device. They are not synced to an account.</footer></main>
+<script>
+const days=[
+["The Reset","Write your intentions, goals, and the things you want to experience in 2027.","MINDSET"],
+["Invest in My Body","Pay for Pilates and schedule your first session.","WELLNESS"],
+["Nourish Me","Plan your groceries and prepare meals that make you feel good.","WELLNESS"],
+["The Personal Rebrand","Refresh your personal Instagram bio, highlights, photos, and aesthetic.","PERSONAL STYLE"],
+["Secure the Bag","Set a savings goal and create your January budget.","MONEY"],
+["Romanticize My Life","Have a self-care evening. Make it intentional and enjoyable.","SELF-LOVE"],
+["Outside My Comfort Zone","Research a solo trip or weekend getaway.","TRAVEL"],
+["Move My Body","Go to the gym or choose another intentional movement activity.","FITNESS"],
+["A Little Treat","Buy yourself a little something just because.","SELF-LOVE"],
+["Buy Myself Flowers","Get yourself flowers and make your space feel special.","SELF-LOVE"],
+["Explore Somewhere New","Visit a place you've never been before.","EXPERIENCES"],
+["Beauty Appointment","Book or enjoy a beauty appointment.","BEAUTY"],
+["Closet Refresh","Refresh your wardrobe, organize your closet, or plan a new look.","PERSONAL STYLE"],
+["Pilates & Peace","Attend Pilates and take time to unwind afterward.","WELLNESS"],
+["Solo Shopping Date","Take yourself shopping. Enjoy your own company.","SOLO DATES"],
+["Getaway Research","Compare destinations, travel costs, and possible dates for a getaway.","TRAVEL"],
+["Digital Detox","Take intentional time away from scrolling and social media.","WELLNESS"],
+["Try Something New","Try a new hobby, class, activity, or experience.","GROWTH"],
+["Coffee With Me","Take yourself on a solo café date.","SOLO DATES"],
+["Money Date","Review your spending, savings, bills, and financial progress.","MONEY"],
+["Gym & Growth","Get a workout in and recognize the progress you're making.","FITNESS"],
+["My Soundtrack","Create a playlist that feels like the soundtrack to your 2027.","PERSONAL"],
+["Main Character Photoshoot","Take pictures that capture the woman you're becoming.","PERSONAL STYLE"],
+["Do Something Daring","Do one thing that challenges you in a safe, exciting way.","GROWTH"],
+["Mini Adventure","Plan a day trip or explore somewhere nearby.","EXPERIENCES"],
+["Full Reset Day","Reset your space, routines, and mind. Give yourself room to breathe.","SELF-CARE"],
+["Pilates Date","Show up for another Pilates session or intentional movement.","WELLNESS"],
+["Handle My Business","Take care of one personal task you've been putting off.","GROWTH"],
+["Celebrate Me","Write down three things you're proud of yourself for.","SELF-LOVE"],
+["Dear Future Me","Write a letter to the woman you'll be at the end of 2027.","REFLECTION"],
+["The January Finale","Reflect on your month, save your memories, and celebrate showing up for yourself.","CELEBRATION"]];
+const key="yearOfMeJanuary2027";let state={};try{state=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}let selected=null;
+const grid=document.getElementById("grid"),detail=document.getElementById("detail");
+function progress(){let n=days.filter((_,i)=>state[i+1]?.done).length;document.getElementById("count").textContent=n+" / 31";document.getElementById("fill").style.width=(n/31*100)+"%";document.getElementById("percent").textContent=Math.round(n/31*100)+"% completed · Every day is another chance to choose yourself."}
+function draw(){grid.innerHTML="";days.forEach((d,i)=>{let n=i+1,b=document.createElement("button");b.className="door"+(state[n]?.done?" done":"")+(selected===n?" selected":"");b.innerHTML="<strong>"+String(n).padStart(2,"0")+"</strong><span>"+(state[n]?.done?"COMPLETED":"OPEN")+"</span>";b.onclick=()=>openDay(n);grid.appendChild(b)});progress()}
+function openDay(n){selected=n;let d=days[n-1],s=state[n]||{};document.getElementById("category").textContent=d[2];document.getElementById("daynum").textContent="DAY "+String(n).padStart(2,"0");document.getElementById("title").textContent=d[0];document.getElementById("task").textContent=d[1];document.getElementById("done").checked=!!s.done;document.getElementById("note").value=s.note||"";document.getElementById("saved").textContent="";detail.hidden=false;draw();detail.scrollIntoView({behavior:"smooth",block:"nearest"})}
+document.getElementById("save").onclick=()=>{if(!selected)return;state[selected]={done:document.getElementById("done").checked,note:document.getElementById("note").value};localStorage.setItem(key,JSON.stringify(state));document.getElementById("saved").textContent="Your update is saved on this device.";draw()};draw();
+</script></body></html>
